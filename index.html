@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Hekshith Gowda M — Our Little Superhero. Real-time age tracker, birthday countdown and precious family memories.">
+    <title>Hekshith Gowda M — Our Little Superhero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Background canvases -->
+    <canvas id="stars-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Decorative corner accents -->
+    <svg class="corner-accent top-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="acg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E8000D" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#FFD000" stop-opacity="0.1" />
+            </linearGradient>
+        </defs>
+        <path d="M200,0 L200,200 L0,0 Z" fill="url(#acg1)" />
+        <line x1="200" y1="0" x2="0" y2="200" stroke="rgba(232,0,13,0.2)" stroke-width="1" />
+        <line x1="200" y1="0" x2="60" y2="200" stroke="rgba(255,208,0,0.15)" stroke-width="0.8" />
+        <line x1="200" y1="0" x2="130" y2="200" stroke="rgba(21,101,255,0.12)" stroke-width="0.6" />
+    </svg>
+    <svg class="corner-accent bottom-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="acg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1565FF" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#FFD000" stop-opacity="0.08" />
+            </linearGradient>
+        </defs>
+        <path d="M0,200 L200,200 L0,0 Z" fill="url(#acg2)" />
+        <line x1="0" y1="200" x2="200" y2="0" stroke="rgba(21,101,255,0.2)" stroke-width="1" />
+        <line x1="0" y1="200" x2="140" y2="0" stroke="rgba(255,208,0,0.12)" stroke-width="0.7" />
+    </svg>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo">⚡ Hekshith</div>
+        <ul class="nav-links">
+            <li><a href="#age-tracker">Age</a></li>
+            <li><a href="#birthday">Birthday</a></li>
+            <li><a href="#birth-story">Story</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#family">Family</a></li>
+            <li><a href="#milestones">Milestones</a></li>
+        </ul>
+        <div class="nav-hamburger" onclick="toggleNav()">&#9776;</div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+        <div class="floating-elements" aria-hidden="true">
+            <span class="float-item">⚡</span><span class="float-item">🛡️</span>
+            <span class="float-item">⭐</span><span class="float-item">🏆</span>
+            <span class="float-item">✦</span><span class="float-item">🦸‍♂️</span>
+            <span class="float-item">💫</span><span class="float-item">✦</span>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">Our Little Superhero</div>
+
+            <div class="hero-photo-frame">
+                <img src="images/photo1.jpg" alt="Hekshith Gowda M"
+                    onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='flex'">
+                <div id="hero-fallback" class="photo-placeholder"
+                    style="display:none; border-radius:50%; position:absolute; inset:0; background:linear-gradient(135deg,#E8000D,#FFD000);">
+                    <span style="font-size:5rem">🦸‍♂️</span>
+                </div>
+            </div>
+
+            <h1 class="hero-name">Hekshith Gowda M</h1>
+            <p class="hero-subtitle">The World's Most Precious Little Boy</p>
+            <p class="hero-parents">
+                Son of <span class="accent-red">Muniraju S</span> &amp; <span class="accent-yellow">Shobha B</span>
+            </p>
+            <div class="hero-dob-badge">Born 23 Feb 2024 &nbsp;·&nbsp; 2:31 PM &nbsp;·&nbsp; Chord Road Hospital</div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+            <span>DISCOVER MORE</span><span>↓</span>
+        </div>
+    </section>
+
+    <!-- ===== AGE TRACKER ===== -->
+    <section id="age-tracker">
+        <div class="container">
+            <h2 class="section-title reveal">Real-Time Age Tracker</h2>
+            <div class="section-divider"></div>
+            <div class="age-tracker-wrapper reveal">
+                <p class="age-label">Hekshith has been brightening our world for...</p>
+                <div class="age-grid">
+                    <div class="age-unit u-years">
+                        <div class="age-number" id="age-years">0</div>
+                        <div class="age-name">Years</div>
+                    </div>
+                    <div class="age-unit u-months">
+                        <div class="age-number" id="age-months">0</div>
+                        <div class="age-name">Months</div>
+                    </div>
+                    <div class="age-unit u-days">
+                        <div class="age-number" id="age-days">0</div>
+                        <div class="age-name">Days</div>
+                    </div>
+                    <div class="age-unit u-hours">
+                        <div class="age-number" id="age-hours">0</div>
+                        <div class="age-name">Hours</div>
+                    </div>
+                    <div class="age-unit u-minutes">
+                        <div class="age-number" id="age-minutes">0</div>
+                        <div class="age-name">Minutes</div>
+                    </div>
+                    <div class="age-unit u-seconds">
+                        <div class="age-number" id="age-seconds">0</div>
+                        <div class="age-name">Seconds</div>
+                    </div>
+                </div>
+                <div class="dob-tag">Born: 23 February 2024 at 2:31 PM &nbsp;|&nbsp; Chord Road Hospital, Bengaluru
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BIRTHDAY ===== -->
+    <section id="birthday">
+        <div class="container">
+            <h2 class="section-title reveal">Birthday Countdown</h2>
+            <div class="section-divider"></div>
+
+            <!-- Birthday Celebration (auto-shown on Feb 23) -->
+            <div class="birthday-card celebration-card reveal" id="birthday-celebration" style="display:none">
+                <span class="big-emoji">🥳</span>
+                <h3 style="font-family:'Orbitron'; color:var(--gold); font-size:2.2rem; margin:0.5rem 0;">HAPPY
+                    BIRTHDAY!</h3>
+                <p class="bday-msg">Hekshith is <strong id="bday-age"
+                        style="color:var(--red); font-size:1.5rem">2</strong> years old today!</p>
+
+                <!-- Special Kannada birthday song section -->
+                <div class="bday-music-container">
+                    <p style="color:var(--green-bright); font-size:0.9rem; margin-bottom:1rem; font-weight:600;">
+                        🎵 Listen to Hekshith's Special Kannada Birthday Song!
+                    </p>
+                    <div class="audio-player-wrapper">
+                        <audio controls style="width: 100%;">
+                            <source src="Nooraru-Kala-Sukavagi-Balu.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <p style="color:rgba(255,255,255,0.5); margin-top:1.5rem;">Wishing you a life full of superhero
+                    adventures!</p>
+            </div>
+
+            <!-- Normal Countdown -->
+            <div class="birthday-card countdown-card reveal" id="birthday-normal">
+                <span class="big-emoji">🎂</span>
+                <h3 class="bday-countdown-title">Next Birthday Countdown</h3>
+                <p class="birthday-subtitle" id="next-bday-label">Until Hekshith's birthday on 23rd Feb...</p>
+                <div class="birthday-countdown-grid">
+                    <div class="bday-unit">
+                        <div class="bday-number" id="bday-days">00</div>
+                        <div class="bday-label">Days</div>
+                    </div>
+                    <div class="bday-unit">
+                        <div class="bday-number" id="bday-hours">00</div>
+                        <div class="bday-label">Hours</div>
+                    </div>
+                    <div class="bday-unit">
+                        <div class="bday-number" id="bday-minutes">00</div>
+                        <div class="bday-label">Minutes</div>
+                    </div>
+                    <div class="bday-unit">
+                        <div class="bday-number" id="bday-seconds">00</div>
+                        <div class="bday-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BIRTH STORY ===== -->
+    <section id="birth-story">
+        <div class="container">
+            <h2 class="section-title reveal">Birth Story</h2>
+            <div class="section-divider"></div>
+            <div class="birth-info-grid">
+                <div class="birth-card reveal">
+                    <div class="birth-icon-wrap">📅</div>
+                    <div class="birth-val">23 Feb 2024</div>
+                    <div class="birth-lbl">Date of Birth</div>
+                </div>
+                <div class="birth-card reveal">
+                    <div class="birth-icon-wrap">🕐</div>
+                    <div class="birth-val">2:31 PM</div>
+                    <div class="birth-lbl">Time of Birth</div>
+                </div>
+                <div class="birth-card reveal">
+                    <div class="birth-icon-wrap">⚖️</div>
+                    <div class="birth-val">3.2 kg</div>
+                    <div class="birth-lbl">Birth Weight</div>
+                </div>
+                <div class="birth-card reveal">
+                    <div class="birth-icon-wrap">🏥</div>
+                    <div class="birth-val">Chord Road Hospital</div>
+                    <div class="birth-lbl">Place of Birth</div>
+                </div>
+                <div class="birth-card reveal">
+                    <div class="birth-icon-wrap">👨</div>
+                    <div class="birth-val">Muniraju S</div>
+                    <div class="birth-lbl">Father</div>
+                </div>
+                <div class="birth-card reveal">
+                    <div class="birth-icon-wrap">👩</div>
+                    <div class="birth-val">Shobha B</div>
+                    <div class="birth-lbl">Mother</div>
+                </div>
+                <div class="birth-card reveal wide-card">
+                    <div class="birth-icon-wrap">🏠</div>
+                    <div class="birth-val">No 230/10 Maruthi Layout Vajarahalli, Nelamangala</div>
+                    <div class="birth-val" style="font-size:.82rem; margin-top:.3rem; opacity:.8;">Bangalore Rural —
+                        562123</div>
+                    <div class="birth-lbl">Home Address</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title reveal">Precious Moments</h2>
+            <div class="section-divider"></div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal" onclick="openLightbox('images/photo1.jpg','First Steps')">
+                    <img src="images/photo1.jpg" alt="Hekshith First Steps"
+                        onerror="showPlaceholder(this,'�','Mysore Zoo')">
+                    <div class="gallery-overlay"><span class="gallery-caption">Mysore Zoo</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('images/photo2.jpg','Family Blessing')">
+                    <img src="images/photo2.jpg" alt="Family Blessing"
+                        onerror="showPlaceholder(this,'�','Family Blessing')">
+                    <div class="gallery-overlay"><span class="gallery-caption">Family Blessing</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('images/photo3.jpg','Baby Krishna with Mom')">
+                    <img src="images/photo3.jpg" alt="Baby Krishna with Mom"
+                        onerror="showPlaceholder(this,'💛','Krishna &amp; Mom')">
+                    <div class="gallery-overlay"><span class="gallery-caption">Baby Krishna with Mom</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('images/photo4.jpg','Little Krishna')">
+                    <img src="images/photo4.jpg" alt="Little Krishna"
+                        onerror="showPlaceholder(this,'🦚','Little Krishna')">
+                    <div class="gallery-overlay"><span class="gallery-caption">Little Krishna</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox('images/photo5.jpg','Young Prince')">
+                    <img src="images/photo5.jpg" alt="Young Prince" onerror="showPlaceholder(this,'👑','Young Prince')">
+                    <div class="gallery-overlay"><span class="gallery-caption">Young Prince</span></div>
+                </div>
+            </div>
+            </p>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+
+    <!-- ===== FAMILY ===== -->
+    <section id="family">
+        <div class="container">
+            <h2 class="section-title reveal">The Family</h2>
+            <div class="section-divider"></div>
+            <div class="family-cards">
+
+                <div class="family-card grandfather reveal">
+                    <div class="family-avatar"
+                        onclick="openLightbox('images/family/grandfather.jpg', 'Grand Father - Sidgangayya')">
+                        <img src="images/family/grandfather.jpg" alt="Sidgangayya"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <span class="avatar-fallback"></span>
+                    </div>
+                    <div class="family-role">Grand Father</div>
+                    <div class="family-name">Sidgangayya</div>
+                    <div class="family-hearts">🙏</div>
+                </div>
+
+                <div class="family-card father reveal">
+                    <div class="family-avatar"
+                        onclick="openLightbox('images/family/father.jpg', 'Father - Muniraju S')">
+                        <img src="images/family/father.jpg" alt="Muniraju S"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <span class="avatar-fallback"></span>
+                    </div>
+                    <div class="family-role">Father</div>
+                    <div class="family-name">Muniraju S</div>
+                    <div class="family-hearts">❤️</div>
+                </div>
+
+                <div class="family-card child reveal center-card">
+                    <div class="family-avatar child-avatar"
+                        onclick="openLightbox('images/family/hekshith.jpg', 'Hekshith Gowda M')">
+                        <img src="images/family/hekshith.jpg" alt="Hekshith Gowda M"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <span class="avatar-fallback"></span>
+                    </div>
+                    <div class="family-role">Our Little Star</div>
+                    <div class="family-name">Hekshith Gowda M</div>
+                    <div class="family-hearts">⭐</div>
+                </div>
+
+                <div class="family-card mother reveal">
+                    <div class="family-avatar" onclick="openLightbox('images/family/mother.jpg', 'Mother - Shobha B')">
+                        <img src="images/family/mother.jpg" alt="Shobha B"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <span class="avatar-fallback"></span>
+                    </div>
+                    <div class="family-role">Mother</div>
+                    <div class="family-name">Shobha B</div>
+                    <div class="family-hearts">💛</div>
+                </div>
+
+                <div class="family-card grandmother reveal">
+                    <div class="family-avatar"
+                        onclick="openLightbox('images/family/grandmother.jpg', 'Grand Mother - Rathnamma')">
+                        <img src="images/family/grandmother.jpg" alt="Rathnamma"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <span class="avatar-fallback"></span>
+                    </div>
+                    <div class="family-role">Grand Mother</div>
+                    <div class="family-name">Rathnamma</div>
+                    <div class="family-hearts">🌸</div>
+                </div>
+
+                <div class="family-card motherinlaw reveal">
+                    <div class="family-avatar"
+                        onclick="openLightbox('images/family/motherinlaw.jpg', 'Mother in Law - Bhagyalakshmi')">
+                        <img src="images/family/motherinlaw.jpg" alt="Bhagyalakshmi"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <span class="avatar-fallback"></span>
+                    </div>
+                    <div class="family-role">Mother in Law</div>
+                    <div class="family-name">Bhagyalakshmi</div>
+                    <div class="family-hearts">💐</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MILESTONES ===== -->
+    <section id="milestones">
+        <div class="container">
+            <h2 class="section-title reveal">Milestones</h2>
+            <div class="section-divider"></div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot dot-red"></div>
+                    <div class="timeline-content">
+                        <div class="tl-date">23 February 2024</div>
+                        <div class="tl-event">Born at Chord Road Hospital</div>
+                        <div class="tl-detail">Bengaluru, Karnataka · 2:31 PM</div>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-dot dot-yellow"></div>
+                    <div class="timeline-content">
+                        <div class="tl-date">February 2024</div>
+                        <div class="tl-event">⚖️ Weight: 3.2 kg</div>
+                        <div class="tl-detail">A healthy, bouncing baby boy!</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot dot-green"></div>
+                    <div class="timeline-content">
+                        <div class="tl-date">2024</div>
+                        <div class="tl-event">Little Krishna Photoshoot</div>
+                        <div class="tl-detail">VMAMBA Photography — Divine &amp; adorable!</div>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-dot dot-purple"></div>
+                    <div class="timeline-content">
+                        <div class="tl-date">2025</div>
+                        <div class="tl-event">🙏 Ganesha Festival Blessings</div>
+                        <div class="tl-detail">First Ganesh Chaturthi celebration with family!</div>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot dot-pink"></div>
+                    <div class="timeline-content">
+                        <div class="tl-date">2025</div>
+                        <div class="tl-event">Walking — First Steps!</div>
+                        <div class="tl-detail">Hekshith conquers the world on two feet!</div>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-dot dot-cyan"></div>
+                    <div class="timeline-content">
+                        <div class="tl-date">23 February 2026</div>
+                        <div class="tl-event">🎂 Turning 2 Years Old!</div>
+                        <div class="tl-detail">Our little superhero is growing up so fast!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom:0.3rem">Fun Facts</h2>
+            <div class="section-divider"></div>
+            <div class="fun-facts-grid">
+                <div class="fun-fact-card">
+                    <div class="ff-icon">♓</div>
+                    <div class="ff-title">Zodiac Sign</div>
+                    <div class="ff-val">Pisces</div>
+                </div>
+                <div class="fun-fact-card">
+                    <div class="ff-icon">📅</div>
+                    <div class="ff-title">Birth Day</div>
+                    <div class="ff-val">Friday</div>
+                </div>
+                <div class="fun-fact-card">
+                    <div class="ff-icon">�</div>
+                    <div class="ff-title">Birth City</div>
+                    <div class="ff-val">Bengaluru</div>
+                </div>
+                <div class="fun-fact-card">
+                    <div class="ff-icon">⚡</div>
+                    <div class="ff-title">Superpower</div>
+                    <div class="ff-val">Endless Smiles</div>
+                </div>
+                <div class="fun-fact-card">
+                    <div class="ff-icon">🌸</div>
+                    <div class="ff-title">Birth Season</div>
+                    <div class="ff-val">Spring</div>
+                </div>
+            </div>
+            <p class="footer-love">Made with ❤️ for Hekshith Gowda M</p>
+            <p class="footer-copyright">© 2026 developed by Diploma Student</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
